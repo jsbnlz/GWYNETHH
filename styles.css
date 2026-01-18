@@ -1,0 +1,120 @@
+/* PAGE */
+body {
+  margin: 0;
+  height: 100vh;
+  background: #8b1d2c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Georgia', serif;
+}
+
+/* CONTAINER FOR BOTH HEART AND TEXT */
+.valentine-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 600px; /* Large enough to hold the heart's "ears" */
+  height: 600px;
+}
+
+/* HEART SHAPE */
+.heart-card {
+  position: absolute; /* Changed to absolute to sit behind text */
+  width: 400px;
+  height: 400px;
+  background: #f5efe6;
+  transform: rotate(-45deg);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  margin-top: 80px; /* Visual adjustment for the heart's lobes */
+}
+
+/* HEART CIRCLES */
+.heart-card::before,
+.heart-card::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #f5efe6;
+  border-radius: 50%;
+}
+.heart-card::before { top: -200px; left: 0; }
+.heart-card::after { left: 200px; top: 0; }
+
+/* THE CENTERED CONTENT - THE REAL FIX */
+.heart-content {
+  position: relative; /* Sits on top of the heart */
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #7b1e2b;
+  width: 320px; /* Constraints text so it doesn't hit the edges */
+  padding-bottom: 20px; /* Pushes text up slightly into the "wider" part of the heart */
+}
+
+/* TEXT STYLES */
+.quote {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.quote span {
+  display: block;
+  font-style: italic;
+  opacity: 0.8;
+  font-size: 0.7rem;
+}
+.small-text {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 5px 0;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: normal;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.mini-heart {
+  font-size: 1.5rem;
+  margin: 5px 0;
+}
+
+/* ... Keep your existing body, heart-card, and heart-content styles ... */
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px; /* This creates the space between Yes and No */
+  margin-top: 20px;
+  width: 100%;
+  position: relative;
+}
+
+button {
+  width: 80px; /* Fixed width prevents them from overlapping */
+  padding: 10px;
+  font-size: 18px;
+  font-family: 'Georgia', serif;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#yesButton {
+  background-color: #8b1a1a;
+  color: white;
+}
+
+#noButton {
+  background-color: #eee;
+  color: #333;
+  /* Remove position: fixed from here so it starts in the flex row */
+}
